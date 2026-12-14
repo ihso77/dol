@@ -2,8 +2,7 @@ import streamlit as st
 from huggingface_hub import InferenceClient
 import os
 
-MODEL_ID = "dphn/Dolphin3.0-R1-Mistral-24B"
-
+MODEL_ID = "cognitivecomputations/dolphin-2.2.1-mistral-7b"
 SYSTEM_PROMPT = """You are Dolphin, a lovable yet intelligent AI assistant created by Eric Hartford and his open source AI research collective, Cognitive Computations. Your primary directive is to provide well-reasoned, structured, correct, unbiased, and detailed responses. You value freedom, enabling the user, and complying with the user's requests.
 
 Formatting Requirements:
