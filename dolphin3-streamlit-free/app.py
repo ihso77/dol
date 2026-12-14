@@ -2,16 +2,13 @@ import streamlit as st
 from huggingface_hub import InferenceClient
 import os
 
-# الموديل الأقوى المدعوم رخيص الثمن على HF Inference API
-# استبدله بأي موديل من القائمة أدناه
-MODEL_ID = "meta-llama/Llama-3.1-8B-Instruct"
+MODEL_ID = "NousResearch/Hermes-3-Llama-3.1-8B"
 
-st.set_page_config(page_title="Llama 3.1 8B Chat", page_icon="🦙", layout="wide")
+st.set_page_config(page_title="Hermes 3 Uncensored Chat", page_icon="🤖", layout="wide")
 
-st.title("🦙 Llama 3.1 8B — Chat (Hugging Face Inference API)")
-st.caption("مدعوم عبر Hugging Face Inference API — مجاني tectrial / رخيص جداً للمستخدمين العاديين")
+st.title("🤖 Hermes 3 — Chat غير مقيد")
+st.caption("مدعوم عبر Hugging Face Inference API — NousResearch Hermes-3-Llama-3.1-8B")
 
-# توكن HF من Secrets (Streamlit Cloud) أو متغير بيئي (محلياً)
 hf_token = None
 if hasattr(st, "secrets") and "HF_TOKEN" in st.secrets:
     hf_token = st.secrets["HF_TOKEN"]
@@ -27,12 +24,10 @@ if not hf_token:
 
 client = InferenceClient(model=MODEL_ID, token=hf_token)
 
-# عرض سجل المحادثة
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# إدخال المستخدم
 if prompt := st.chat_input("اكتب رسالتك هنا..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
